@@ -326,6 +326,14 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;
 @keyframes sway{from{transform:rotateY(-13deg)}to{transform:rotateY(13deg)}}
 @keyframes breathe2{0%,100%{opacity:.9}50%{opacity:.78}}
 @keyframes scanY{from{background-position:0 120%}to{background-position:0 -120%}}
+#rankCard{padding-bottom:0}
+.rkimg{margin:22px -20px 0;border-top:1px solid var(--line);aspect-ratio:21/8;min-height:180px;position:relative;overflow:hidden;background:repeating-linear-gradient(135deg,rgba(79,230,255,.05) 0 10px,transparent 10px 20px),rgba(2,16,24,.6)}
+.rkimg.has{background:#000}
+.rkimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rkph{position:absolute;inset:14px;border:1px dashed rgba(79,230,255,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--cy);text-align:center;padding:10px}
+.rkph span{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;color:var(--dim)}
+.rkph::before,.rkph::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--cy)}
+.rkph::before{top:-2px;left:-2px;border-right:0;border-bottom:0}.rkph::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
 .rkhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start}
 @media(max-width:900px){.rkhead{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.ustage img,.ustage::after{animation:none}}
@@ -677,7 +685,7 @@ td.c{text-shadow:0 0 6px rgba(79,230,255,.5)}
 
 <!-- ============ HIÉRARCHIE ============ -->
 <section class="view band" id="v-hierarchie"><div class="wrap">
-  <div class="vhead"><h2>Structure et système de grades</h2><span class="ref">TU-5 → SECTORIAL ENFORCER</span></div>
+  <div class="vhead"><h2>Structure et système de grades</h2><span class="ref">TU-5 → DISPATCH</span></div>
   <p>L'OTA se subdivise en unités d'intégration, corps d'élite et commandement transhumain. La progression n'est jamais individuelle au sens civil : elle correspond à un niveau croissant de synthétisation corporelle et de fiabilité opérationnelle confirmée sur le terrain.</p>
   <div class="ladder">
     <div class="rungs" id="rungs" role="tablist" aria-label="Grades"></div>
@@ -1222,13 +1230,16 @@ const RANKS=[
 {c:'TU-1',n:'Overwatch Elite',a:'TU-1 · OE',d:"Unité vétéran à la fiabilité opérationnelle constante sur un grand nombre de déploiements. Peut être nommée adjointe d'un KING.",r:["Constitution d'un élément spécial pour zone contaminée ou territoire hostile.","Accès aux qualifications de commandement transhumain.","Réquisition d'appui aérien (Gunship) sans validation intermédiaire."],o:["Direction opérationnelle d'un détachement en l'absence d'un KING.","Coordination avec les unités de Siège (Striders, blindotechnique).","Formation des TU-2 aux protocoles d'assaut avancés."]},
 {c:'OK',n:'Overwatch KING',a:'OK · Commandement de Garnison',d:"Responsable d'un détachement complet affecté à une garnison ou une opération. Intégration la plus poussée avant le commandement divisionnaire.",r:["Modification des priorités tactiques du détachement.","Prononciation de l'amputation d'une unité subordonnée fautive, sous validation divisionnaire.","Réquisition directe de blindotechnique et d'unités aériennes."],o:["Direction du détachement, comptabilité opérationnelle devant le commandement de l'Overwatch.","Coordination avec le Comité des Officiers et le Commandant de Garnison PC.","Exécution de toute intégration forcée ordonnée par l'Administration Sectorielle."]},
 {c:'DC',n:'Divisional Commander',a:'DC · Commandement Divisionnaire',d:"Responsable de l'ensemble des détachements d'un district ou d'un regroupement de Cités. Intégration quasi complète. Premier échelon du commandement transhumain : traduit les directives sectorielles en ordres concrets pour les KING.",r:["Autorité sur l'ensemble des KING et détachements de sa division.","Réaffectation des détachements entre garnisons sans validation du Sectorial Enforcer.","Amputation d'un KING fautif, sous rapport ultérieur au Sectorial Enforcer.","Réquisition illimitée de blindotechnique, d'appui aérien et de renfort intégré.","Initiation d'un protocole PURGE sur un secteur de sa division, sous validation a posteriori."],o:["Comptabilité opérationnelle mensuelle devant le Sectorial Enforcer.","Coordination inter-garnisons et répartition des moyens.","Arbitrage des conflits de priorité entre KING en opération conjointe.","Supervision des intégrations forcées à l'échelle de la division.","Rapport immédiat au Sectorial Enforcer pour toute menace dépassant la division."]},
-{c:'SE',n:'Sectorial Enforcer',a:'SE · Commandement Sectoriel',d:"Commandant en chef de l'OTA pour l'ensemble d'un secteur planétaire. Grade le plus élevé, réservé à l'intégration maximale : synchronisation neuronale complète avec le DISPATCH.",r:["Autorité totale sur l'ensemble des unités OTA du secteur.","Prise de commandement automatique de toute structure civile ou paramilitaire en statut NOIR.","Accès sans restriction à l'arsenal, aux données et au personnel de l'Union Universelle."],o:["Exécution de la volonté de l'Administration Sectorielle sans exception.","Contrôle de l'intégrité opérationnelle des Forces Transhumaines du secteur.","Rapport direct à l'Administration Terrestre en cas de crise planétaire."]}];
+{c:'SE',n:'Sectorial Enforcer',a:'SE · Commandement Sectoriel',d:"Commandant en chef de l'OTA pour l'ensemble d'un secteur planétaire. Grade le plus élevé, réservé à l'intégration maximale : synchronisation neuronale complète avec le DISPATCH.",r:["Autorité totale sur l'ensemble des unités OTA du secteur.","Prise de commandement automatique de toute structure civile ou paramilitaire en statut NOIR.","Accès sans restriction à l'arsenal, aux données et au personnel de l'Union Universelle."],o:["Exécution de la volonté de l'Administration Sectorielle sans exception.","Contrôle de l'intégrité opérationnelle des Forces Transhumaines du secteur.","Rapport direct à l'Administration Terrestre en cas de crise planétaire."]},
+{c:'DISPATCH',n:'Dispatch',a:'DISPATCH · Coordination centrale de l\'Overwatch',d:"Intelligence de coordination de l'Overwatch, placée au-dessus de toute la chaîne de commandement transhumaine. Le DISPATCH n'est pas une unité de terrain : il perçoit, calcule et ordonne. Chaque unité OTA lui est reliée en permanence par synchronisation neuronale, et son autorité s'exerce sur l'ensemble des Forces Transhumaines, de la Protection Civile et des systèmes de la Cité.",r:["Autorité absolue sur l'ensemble des unités OTA, y compris le Sectorial Enforcer.","Attribution et modification des codes-statuts de garnison pour toute la Cité.","Accès permanent aux flux de surveillance, aux données biométriques et aux canaux cryptés de toutes les unités.","Déclenchement direct des protocoles VERROUILLAGE, SIÈGE, PURGE et AMPUTATION."],o:["Maintien de la stabilité de la Cité-49 et de l'intégrité des Forces Transhumaines.","Coordination en temps réel des opérations de toutes les garnisons du secteur.","Application stricte des directives de l'Administration Sectorielle et de l'Union Universelle."]}];
 
 const DEPTS=[['Garrison Control Department',"Conduite du service dans les limites de la garnison : garde des installations stratégiques, patrouille des points d'accès, réparation et maintenance des unités et du matériel. Coopère avec le commandement de district PC. Affectation par défaut de toute unité sortant de stabilisation.",['SENTINEL','SALVAGE','FORGE']],['Shock Operations & Special Operation Department',"Opérations coercitives de haute intensité à l'échelle de la garnison, de la division ou du secteur : assaut de positions retranchées, siège, menaces biotiques ou nécrotiques majeures, protection en zone hostile, antiterrorisme. Engageable hors garnison sur ordre du Divisional Commander.",['SHOCK','WRAITH']],['Department of Sectorial Protection',"Protection rapprochée des personnalités de première importance (Administrateurs Sectoriels, Sectorial Enforcer, Divisional Commanders, hauts responsables de la Corporation Civile) et garde des installations les plus sensibles. Unités directement subordonnées au KING.",['AEGIS']],['Réserve de Stabilisation',"Statut temporaire, pas un département : unités TU-5 en ajustement neuronal, sans subdivision, sous supervision d'unités formatrices jusqu'à validation par un officier SALVAGE. Déploiement uniquement en binôme avec un SENTINEL confirmé ; armement léger uniquement ; rapport hebdomadaire aux unités médico-militaires.",['TU-5']]];
 
 const UNITS={};
 const holo=()=>'';
-const RANKU=['grunt','trooper','soldier','ordinal','elite','king',null,null];
+const RANKU=['grunt','trooper','soldier','ordinal','elite','king',null,null,null];
+/* Images des grades : coller ici l'adresse ou le data URI de chaque image (clé = code du grade) */
+const RIMG={'TU-5':'','TU-4':'','TU-3':'','TU-2':'','TU-1':'','OK':'','DC':'','SE':'','DISPATCH':''};
 const SPECU={SUPPRESSOR:'suppressor',WALLHAMMER:'wallhammer',SPIKEWALL:'spikewall',VIGIL:null};
 
 /* ================= PLAQUES HONORIFIQUES DU CARTEL (créations originales) ================= */
@@ -1424,7 +1435,7 @@ $('#etapes').innerHTML=ETAPES.map(([n,t,b])=>`<div class="phase"><h4>Étape ${n}
 // Grades
 $('#rungs').innerHTML=RANKS.map((r,i)=>`<button role="tab" data-i="${i}"><span>${r.c}</span><span>${r.n}</span><span class="bar"><i style="width:${Math.round((i+1)/RANKS.length*100)}%"></i></span></button>`).join('');
 const showRank=i=>{const r=RANKS[i];document.querySelectorAll('#rungs button').forEach(b=>{b.classList.toggle('on',+b.dataset.i===i);b.setAttribute('aria-selected',+b.dataset.i===i)});
-$('#rankCard').innerHTML=`<div class="rkhead"><div><div class="mono" style="color:var(--dim);font-size:13px">${r.a} · SYNTHÉTISATION ${Math.round((i+1)/RANKS.length*100)} %</div><h3 style="font-size:28px;color:#fff;margin-top:6px">${r.n}</h3><p>${r.d}</p></div>${holo(RANKU[i],r.c+' // '+r.n.toUpperCase(),300)}</div><div class="cols"><div><h4>Droits</h4><ul class="l">${li(r.r)}</ul></div><div><h4>Obligations</h4><ul class="l">${li(r.o)}</ul></div></div>`};
+$('#rankCard').innerHTML=`<div class="rkhead"><div><div class="mono" style="color:var(--dim);font-size:13px">${r.a} · SYNTHÉTISATION ${Math.round((i+1)/RANKS.length*100)} %</div><h3 style="font-size:28px;color:#fff;margin-top:6px">${r.n}</h3><p>${r.d}</p></div>${holo(RANKU[i],r.c+' // '+r.n.toUpperCase(),300)}</div><div class="cols"><div><h4>Droits</h4><ul class="l">${li(r.r)}</ul></div><div><h4>Obligations</h4><ul class="l">${li(r.o)}</ul></div></div><div class="rkimg${RIMG[r.c]?' has':''}">${RIMG[r.c]?`<img src="${RIMG[r.c]}" alt="${r.n}">`:`<div class="rkph"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><circle cx="9" cy="10" r="1.8"/><path d="M3 17l5-5 4 4 3-3 6 6"/></svg><span>EMPLACEMENT IMAGE // ${r.c===r.n.toUpperCase()?r.c:r.c+' — '+r.n.toUpperCase()}</span></div>`}</div>`};
 $('#rungs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){showRank(+b.dataset.i);blip()}});
 showRank(0);
 $('#depts').innerHTML=DEPTS.map(([t,b,u])=>`<div class="card"><h4>${t}</h4><p>${b}</p><div class="dembs">${u.map(x=>{const j=SUBS.findIndex(q=>q.t===x);return j<0?`<span class="tag">${x}</span>`:`<a class="demb" href="#subdivisions" data-sub="${j}" style="--sc:${SUBS[j].col}"><img src="${EMB[j]}" alt="">${x}</a>`}).join('')}</div></div>`).join('');
@@ -1451,7 +1462,7 @@ $('#protos').innerHTML=PROTOS.map(p=>`<details class="proto"><summary>${p.n}<sma
 
 // Statuts
 $('#sbtn').innerHTML=STATUTS.map((s,i)=>`<button role="tab" data-i="${i}" style="--c:${s.c}">${s.k}</button>`).join('');
-const STAT_ELIG={'TU-2':1,'ODL':1,'TU-1':1,'OE':1,'OK':1,'DC':1,'SE':1};
+const STAT_ELIG={'TU-2':1,'ODL':1,'TU-1':1,'OE':1,'OK':1,'DC':1,'SE':1,'DISPATCH':1};
 const canStat=()=>{const a=window.__otaAuth;return !!(a&&STAT_ELIG[a.code])};
 let statCur=0;
 const statCard=(i,preview)=>{const s=STATUTS[i];
@@ -1534,7 +1545,7 @@ const iftOf=c=>{const a=(Array.isArray(c)?c:[]).map(Number).filter(n=>isFinite(n
 const seuil=v=>v<40?['CRITIQUE','#e2412f']:v<65?['SOUS LE SEUIL','#f0b429']:v<85?['PROMOUVABLE','#43d18a']:['ÉLIGIBLE WRAITH','#4fe6ff'];
 const catOf=n=>{for(const k in DECOS)if(DECOS[k].some(d=>d[0]===n))return k;return null};
 let rows=[],db=null,col=null,platformWrite=true,canWrite=false,mode='local',editId=null;
-const ELIG={'TU-2':1,'ODL':1,'TU-1':1,'OE':1,'OK':1,'DC':1,'SE':1};
+const ELIG={'TU-2':1,'ODL':1,'TU-1':1,'OE':1,'OK':1,'DC':1,'SE':1,'DISPATCH':1};
 const gate=()=>{const a=window.__otaAuth;const okRank=!!(a&&ELIG[a.code]);canWrite=platformWrite&&okRank;
  const n=document.getElementById('rgGate');if(n){n.textContent=okRank?`Identifié : ${a.id} — attribution des points IFT autorisée.`:`Identifié : ${a?a.id:'—'} — consultation seule. L'attribution des points IFT est réservée aux unités TU-2 (Ordinal) et supérieures.`;n.style.color=okRank?'#7dffb0':'#f0c860'}};
 addEventListener('ota-auth',()=>{gate();render()});
@@ -1750,9 +1761,9 @@ vb=[262,330,440,340];setVB();
 {
 const W$=q=>document.querySelector(q);
 const wesc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const WRN={'TU-5':"Unité d'intégration",'UI':"Unité d'intégration",'GT':"Unité d'intégration",'TU-4':'Trooper','TP':'Trooper','TU-3':'Soldier','SDT':'Soldier','TU-2':'Ordinal','ODL':'Ordinal','TU-1':'Overwatch Elite','OE':'Overwatch Elite','OK':'Overwatch KING','DC':'Divisional Commander','SE':'Sectorial Enforcer','WRAITH':'WRAITH'};
+const WRN={'TU-5':"Unité d'intégration",'UI':"Unité d'intégration",'GT':"Unité d'intégration",'TU-4':'Trooper','TP':'Trooper','TU-3':'Soldier','SDT':'Soldier','TU-2':'Ordinal','ODL':'Ordinal','TU-1':'Overwatch Elite','OE':'Overwatch Elite','OK':'Overwatch KING','DC':'Divisional Commander','SE':'Sectorial Enforcer','DISPATCH':'Dispatch','WRAITH':'WRAITH'};
 const WCOL={SENTINEL:'#a678e0',SALVAGE:'#8fd14f',FORGE:'#ff7a1a',SHOCK:'#3ea6ff',WRAITH:'#ff2a38',AEGIS:'#d1a854'};
-const WELIG={'TU-2':1,'ODL':1,'TU-1':1,'OE':1,'OK':1,'DC':1,'SE':1};
+const WELIG={'TU-2':1,'ODL':1,'TU-1':1,'OE':1,'OK':1,'DC':1,'SE':1,'DISPATCH':1};
 const ETATS=['Actif','En formation','En mission','Blessé / en réparation','Suspendu','Disparu','KIA — mort au combat','Radié','Transféré'];
 const JTYPES=[['obs','Observation','#4fe6ff'],['fel','Félicitation','#7dffb0'],['mis','Mission','#d1a854'],['pro','Promotion / mutation','#a678e0'],['ave','Avertissement','#f0b429'],['san','Sanction','#ff4d3a']];
 const WLS='ota-whitelist-c49',DLS='ota-dossiers-c49';
@@ -2007,18 +2018,27 @@ setTimeout(()=>$('#powerOn').focus(),100);
 /* ================= AUTHENTIFICATION ================= */
 // Codes d'accès de garnison acceptés (modifiables) + tout matricule au format réglementaire.
 const ACCESS={codes:['UNION-C49','OTA-C49-ACCES'],matricule:true};
-const RANKN={'TU-5':"Unité d'intégration",'UI':"Unité d'intégration",'GT':"Unité d'intégration",'TU-4':'Trooper','TP':'Trooper','TU-3':'Soldier','SDT':'Soldier','TU-2':'Ordinal','ODL':'Ordinal','TU-1':'Overwatch Elite','OE':'Overwatch Elite','OK':'Overwatch KING','DC':'Divisional Commander','SE':'Sectorial Enforcer'};
+const RANKN={'TU-5':"Unité d'intégration",'UI':"Unité d'intégration",'GT':"Unité d'intégration",'TU-4':'Trooper','TP':'Trooper','TU-3':'Soldier','SDT':'Soldier','TU-2':'Ordinal','ODL':'Ordinal','TU-1':'Overwatch Elite','OE':'Overwatch Elite','OK':'Overwatch KING','DC':'Divisional Commander','SE':'Sectorial Enforcer','DISPATCH':'Dispatch'};
 const norm2=v=>v.toUpperCase().replace(/[«»"\s]/g,'').replace(/[º.]/g,'°');
 const check=v=>{const c=norm2(v);if(!c)return null;if(ACCESS.codes.includes(c))return{id:c,rank:'Accès de garnison'};if(!ACCESS.matricule)return null;
  let m=c.match(/^(C\d{1,3}):(TU-[1-5]|UI|GT|TP|SDT|ODL|OE|OK|DC|SE)°?(SENTINEL|SALVAGE|FORGE|SHOCK|AEGIS|WRAITH)-(\d{1,3})$/);if(m)return{id:`${m[1]}:${m[2]}°${m[3]}-${m[4]}`,rank:RANKN[m[2]]+' · '+m[3],code:m[2]};
  m=c.match(/^(C\d{1,3}):WRAITH-(\d{1,3}(\/\d)?)$/);if(m)return{id:`${m[1]}:WRAITH-${m[2]}`,rank:'WRAITH · hors hiérarchie',code:'WRAITH'};return null};
+const sha256hex=async str=>{try{if(crypto&&crypto.subtle){const hb=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str)));return [...hb].map(x=>x.toString(16).padStart(2,'0')).join('')}}catch(_){}
+ const K=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298];
+ const b=new TextEncoder().encode(str),l=b.length,n=((l+9+63)>>6)<<6,m=new Uint8Array(n);m.set(b);m[l]=0x80;const dv=new DataView(m.buffer);dv.setUint32(n-4,l*8>>>0);dv.setUint32(n-8,Math.floor(l/0x20000000));
+ let H=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];const W=new Array(64),r=(x,k)=>(x>>>k)|(x<<(32-k));
+ for(let o=0;o<n;o+=64){for(let i=0;i<16;i++)W[i]=dv.getUint32(o+i*4);for(let i=16;i<64;i++){const s0=r(W[i-15],7)^r(W[i-15],18)^(W[i-15]>>>3),s1=r(W[i-2],17)^r(W[i-2],19)^(W[i-2]>>>10);W[i]=(W[i-16]+s0+W[i-7]+s1)|0}
+  let[a,b2,c,d,e,f,g,h]=H;for(let i=0;i<64;i++){const S1=r(e,6)^r(e,11)^r(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+W[i])|0,S0=r(a,2)^r(a,13)^r(a,22),mj=(a&b2)^(a&c)^(b2&c),t2=(S0+mj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b2;b2=a;a=(t1+t2)|0}
+  H=[H[0]+a,H[1]+b2,H[2]+c,H[3]+d,H[4]+e,H[5]+f,H[6]+g,H[7]+h].map(x=>x|0)}
+ return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')};
 let fails=0,lockUntil=0,busy=false;
 const msg=(t,c)=>{const m=$('#authmsg');m.textContent=t;m.className=c||''};
 $('#idcode').addEventListener('keydown',e=>{if(e.key==='Backspace'||e.key==='Delete')sfx('back');else if(e.key.length===1)sfx('key');else if(e.key==='Enter')sfx('bold')});
 $('#authf').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const now=Date.now();if(now<lockUntil){sfx('lock');return}
  const v=$('#idcode').value;if(!v.trim()){msg('> Code requis.','ko');sfx('warn');$('#idcode').focus();return}
  busy=true;$('#authbtn').disabled=true;msg('> VÉRIFICATION DE LA SIGNATURE…','chk');sfx('scan');await new Promise(r=>setTimeout(r,900));
- const r=check(v);
+ let r=null;try{const hx=await sha256hex(v.trim());if(hx==='82a6e4d5f547fe23de14ba18a13fda8ab8d9561223d59a96688fe8f5e89b9c59')r={id:'C49:DISPATCH',rank:'DISPATCH · Coordination centrale',code:'DISPATCH'}}catch(_){}
+ if(!r)r=check(v);
  if(!r){fails++;sfx('denied');boot.classList.remove('denied');void boot.offsetWidth;boot.classList.add('denied');
   if(fails>=3){lockUntil=Date.now()+30000;fails=0;sfx('lock');const tick=()=>{const left=Math.ceil((lockUntil-Date.now())/1000);if(left>0){msg(`> TERMINAL VERROUILLÉ — CODE 99 — nouvel essai dans ${left} s`,'lock');setTimeout(tick,500)}else{msg('> Terminal déverrouillé. Saisissez votre code.','chk');sfx('ok')}};tick()}
   else msg(`> ACCÈS REFUSÉ — CODE NON RECONNU (tentative ${fails}/3 consignée)`,'ko');
