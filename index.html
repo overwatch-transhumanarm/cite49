@@ -2086,7 +2086,7 @@ const dispatchRed=()=>{ if(document.getElementById('dispatchRed'))return;
   .replace(/#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g,(m,x)=>{const a=x.length===3?x.split('').map(c=>c+c).join(''):x.slice(0,6);const o=mapC(parseInt(a.slice(0,2),16),parseInt(a.slice(2,4),16),parseInt(a.slice(4,6),16));return o?'#'+hx(o[0])+hx(o[1])+hx(o[2])+(x.length===8?x.slice(6):''):m})
   .replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,\s*[\d.]+\s*)?\)/g,(m,r,g,b,a)=>{const o=mapC(+r,+g,+b);return o?(a?'rgba(':'rgb(')+o.join(',')+(a||'')+')':m});
  const st=document.createElement('style');st.id='dispatchRed';
- st.textContent=[...document.querySelectorAll('style')].filter(x=>x.id!=='dispatchRed').map(x=>remap(x.textContent)).join('\n')+'\n:root{--alert:#ff5a4a;--alert-glow:rgba(255,90,74,.25)}';
+ st.textContent=[...document.querySelectorAll('style')].filter(x=>x.id!=='dispatchRed').map(x=>remap(x.textContent)).join('\n')+'\n:root{--alert:#ff5a4a;--alert-glow:rgba(255,90,74,.25)}\nhtml.dispatch-red .rkwrap img{filter:hue-rotate(165deg) saturate(1.7) contrast(1.08) brightness(.95) drop-shadow(0 0 6px rgba(255,74,60,.6)) drop-shadow(0 0 16px rgba(255,74,60,.3))}';
  document.head.appendChild(st);
  const fix=el=>{if(el.nodeType!==1)return;for(const at of ['style','stroke','fill','stop-color','flood-color','color']){const v=el.getAttribute&&el.getAttribute(at);if(v){const n=remap(v);if(n!==v)el.setAttribute(at,n)}}for(const c of el.children)fix(c)};
  fix(document.body);
