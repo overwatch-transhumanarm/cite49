@@ -358,6 +358,35 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;
 .rkconf .cnote b{color:#ff8a7e;font-weight:400}
 @keyframes confPulse{50%{box-shadow:0 0 38px rgba(255,74,60,.45),inset 0 0 22px rgba(255,74,60,.25)}}
 @media(prefers-reduced-motion:reduce){.rkconf .stamp{animation:none}}
+
+.lgo{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--line);font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--dim);transition:color .2s,border-color .2s,box-shadow .2s}
+.lgo[hidden]{display:none}
+.lgo:hover,.lgo:focus-visible{color:#fff;border-color:#ff6a5a;box-shadow:0 0 12px rgba(255,106,90,.4)}
+.lgo:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#shutdown{position:fixed;inset:0;z-index:10000;background:#000;display:flex;align-items:center;justify-content:center;animation:sdIn .35s ease both;overflow:hidden}
+@keyframes sdIn{from{opacity:0}to{opacity:1}}
+#shutdown .sd-screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at center,#04202c 0%,#02101a 60%,#010a10 100%);transform-origin:50% 50%}
+#shutdown .sd-screen::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);pointer-events:none}
+#shutdown .sd-screen.crt{animation:crtoff .95s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes crtoff{0%{transform:scale(1,1);filter:brightness(1)}38%{transform:scale(1,.008);filter:brightness(3.2)}72%{transform:scale(.55,.008);filter:brightness(4)}100%{transform:scale(0,0);filter:brightness(5);opacity:0}}
+#shutdown .sd-in{position:relative;width:min(720px,100%);font-family:var(--mono);color:var(--cy)}
+#shutdown .sd-head{font-family:var(--head);font-weight:700;letter-spacing:.14em;font-size:clamp(14px,2.6vw,20px);color:#fff;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px;text-shadow:0 0 14px rgba(79,230,255,.5)}
+#shutdown .sd-log{min-height:230px;font-size:clamp(12px,1.9vw,14px);line-height:1.85;letter-spacing:.05em}
+#shutdown .sd-log div{opacity:0;animation:sdLine .25s ease forwards;white-space:pre-wrap}
+#shutdown .sd-log .ok{color:#7dffb0}#shutdown .sd-log .wn{color:#ffb454}
+@keyframes sdLine{to{opacity:1}}
+#shutdown .sd-bar{height:10px;border:1px solid var(--cy2,var(--cy));margin-top:14px;padding:2px}
+#shutdown .sd-bar i{display:block;height:100%;width:100%;background:var(--cy);box-shadow:0 0 12px var(--cy)}
+#shutdown .sd-stat{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:12px;letter-spacing:.12em;color:var(--dim)}
+#shutdown .sd-stat b{color:#fff;font-weight:400}
+#shutdown .sd-dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px rgba(160,240,255,.9);opacity:0}
+#shutdown .sd-dot.on{animation:sdDot 1.1s ease-out forwards}
+@keyframes sdDot{0%{opacity:1;transform:scale(1.4)}100%{opacity:0;transform:scale(.2)}}
+#shutdown .sd-off{position:relative;text-align:center;font-family:var(--mono);opacity:0;pointer-events:none;transition:opacity 1.2s ease;padding:24px}
+#shutdown .sd-off.on{opacity:1;pointer-events:auto}
+#shutdown .sd-off p{margin:0 0 10px;font-family:var(--head);font-weight:700;letter-spacing:.2em;font-size:clamp(18px,3.4vw,28px);color:#5b7480}
+#shutdown .sd-off small{display:block;margin-bottom:26px;letter-spacing:.14em;color:#3d525c;font-size:12px}
+@media(prefers-reduced-motion:reduce){#shutdown,#shutdown .sd-log div,#shutdown .sd-off{animation:none;transition:none}#shutdown .sd-screen.crt{animation:none;opacity:0}}
 .rkhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start}
 @media(max-width:900px){.rkhead{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.ustage img,.ustage::after{animation:none}}
@@ -608,6 +637,7 @@ td.c{text-shadow:0 0 6px rgba(79,230,255,.5)}
     <span class="grow"></span>
     <button type="button" class="hm onl" id="onl" hidden aria-expanded="false" aria-controls="onlPanel"><span class="dot"></span>EN LIGNE <b id="onlN">0</b></button><span class="hm">UNITÉ <b id="unitId">—</b></span>
     <span class="hm">CYCLE <b id="clock">--:--:--</b></span>
+    <button type="button" class="lgo" id="logoutBtn" hidden aria-label="Se déconnecter">⏻ DÉCONNEXION</button>
     <a href="#statuts" class="stat" id="statBadge" style="text-decoration:none"><i></i><span id="statName">STATUT VERT</span></a>
   </div>
   <nav class="tabs" id="tabs" aria-label="Sections"></nav>
@@ -1933,7 +1963,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#onl,#onlPanel'))P$(
  try{room=c?await c.use('room'):null}catch(_){room=null}if(!room)return;
  const a=window.__otaAuth;
  room.presence({mat:a?a.id:null,code:a?a.code||null:null,view:window.__view||'doctrine',since:Date.now()}).catch(()=>{});
- addEventListener('ota-auth',()=>{const a=window.__otaAuth;room.presence({mat:a.id,code:a.code||null}).catch(()=>{})});
+ addEventListener('ota-auth',()=>{const a=window.__otaAuth;room.presence({mat:a.id,code:a.code||null}).catch(()=>{})});addEventListener('ota-logout',()=>{if(room)room.presence({mat:null,code:null,view:null}).catch(()=>{})});
  addEventListener('hashchange',()=>setTimeout(()=>room.presence({view:window.__view||null}).catch(()=>{}),0));
  setTimeout(()=>ready=true,3500);
  room.onPeers(ch=>{peersNow=ch.peers;prender();if(!ready)return;
@@ -2106,6 +2136,41 @@ const authLoad=async r=>{if(r&&r.code==='DISPATCH'&&r.id==='C49:DISPATCH')dispat
  humStop();boot.classList.add('granted');sfx('granted');$('#unitId').textContent=r.id;try{Object.defineProperty(window,'__otaAuth',{value:Object.freeze(Object.assign({},r)),writable:false,configurable:false,enumerable:false})}catch(_){};dispatchEvent(new CustomEvent('ota-auth'));try{sessionStorage.setItem('ota-unit',r.id)}catch(e){}
  await new Promise(x=>setTimeout(x,fast?0:1100));sfx('whoosh');boot.classList.add('leaving');
  setTimeout(()=>{boot.remove();if(sfxOn)play();setTimeout(()=>{if(!$('#audio').classList.contains('min'))$('#aMin').click()},innerWidth<700?2500:7000)},fast?0:950)};
+
+/* ================= DÉCONNEXION : FERMETURE DE LA CONSOLE ================= */
+addEventListener('ota-auth',()=>{const b=$('#logoutBtn');if(b)b.hidden=false});
+const logout=async()=>{
+ if(document.getElementById('shutdown'))return;
+ const a=window.__otaAuth||{};const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const wait=ms=>new Promise(r=>setTimeout(r,fast?0:ms));
+ const O=document.createElement('div');O.id='shutdown';O.setAttribute('role','status');O.setAttribute('aria-live','polite');
+ O.innerHTML='<div class="sd-screen"><div class="sd-in"><div class="sd-head">OVERWATCH TRANSHUMAN ARM // FERMETURE DE SESSION</div><div class="sd-log" id="sdLog"></div><div class="sd-bar"><i id="sdBar"></i></div><div class="sd-stat"><span id="sdLab">INITIALISATION DE L\'ARRÊT…</span><b id="sdPct">100 %</b></div></div></div><div class="sd-dot" id="sdDot"></div><div class="sd-off" id="sdOff"><p>CONSOLE HORS TENSION</p><small>SESSION TERMINÉE — VOUS POUVEZ FERMER CET ONGLET</small><button type="button" class="bigbtn" id="sdOn">[ RALLUMER LA CONSOLE ]</button></div>';
+ document.body.appendChild(O);document.body.style.overflow='hidden';
+ try{sessionStorage.removeItem('ota-unit')}catch(e){}
+ try{dispatchEvent(new CustomEvent('ota-logout'))}catch(e){}
+ try{if(typeof playing!=='undefined'&&playing)pause()}catch(e){}
+ humStart();sfx('step');
+ const who=a.id||'—';
+ const L=[['> UNITÉ '+who+' — DEMANDE DE FERMETURE DE SESSION',''],['> TRANSMISSION DU JOURNAL DE SESSION AU DISPATCH… OK','ok'],['> LIAISON BIOMÉTRIQUE… COUPÉE','ok'],['> RÉVOCATION DES HABILITATIONS'+(a.rank?' ('+a.rank+')':'')+'… OK','ok'],['> PURGE DES CLÉS DE SESSION ET DU CACHE LOCAL… OK','ok'],['> ARRÊT DE LA PROJECTION HOLOGRAPHIQUE… OK','ok'],['> ARRÊT DES SERVICES DU RÉSEAU OVERWATCH… OK','ok'],['> VERROUILLAGE DU TERMINAL','wn']];
+ const labs=['SIGNATURE RÉVOQUÉE','JOURNAL TRANSMIS','LIAISON COUPÉE','HABILITATIONS RETIRÉES','CLÉS PURGÉES','PROJECTION ARRÊTÉE','SERVICES ARRÊTÉS','TERMINAL VERROUILLÉ'];
+ const log=$('#sdLog');
+ for(let i=0;i<L.length;i++){
+  const d=document.createElement('div');if(L[i][1])d.className=L[i][1];d.textContent=L[i][0];log.appendChild(d);
+  const goal=Math.round(100-(i+1)*100/L.length);$('#sdLab').textContent=labs[i];
+  $('#sdBar').style.width=goal+'%';$('#sdBar').style.transition=fast?'none':'width .45s ease';$('#sdPct').textContent=goal+' %';
+  sfx(i%2?'tick':'step');await wait(520)}
+ humStop();
+ await wait(500);
+ // coupure de l'écran (effet CRT) + bruit de mise hors tension
+ try{if(sfxOn&&ctx){const c=ctx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(240,t);o.frequency.exponentialRampToValueAtTime(28,t+.7);g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.0001,t+.8);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.85)}}catch(e){}
+ sfx('whoosh');
+ const scr=O.querySelector('.sd-screen');scr.classList.add('crt');
+ await wait(900);$('#sdDot').classList.add('on');
+ await wait(900);scr.remove();
+ const off=$('#sdOff');off.classList.add('on');$('#sdOn').focus();
+ $('#sdOn').addEventListener('click',()=>{location.replace(location.pathname+location.search)});
+};
+$('#logoutBtn').addEventListener('click',logout);
 
 }
 </script>
