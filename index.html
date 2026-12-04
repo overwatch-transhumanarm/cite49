@@ -392,6 +392,25 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;
 #shutdown .sd-off p{margin:0 0 10px;font-family:var(--head);font-weight:700;letter-spacing:.2em;font-size:clamp(18px,3.4vw,28px);color:#5b7480}
 #shutdown .sd-off small{display:block;margin-bottom:26px;letter-spacing:.14em;color:#3d525c;font-size:12px}
 @media(prefers-reduced-motion:reduce){#shutdown,#shutdown .sd-log div,#shutdown .sd-off{animation:none;transition:none}#shutdown .sd-screen.crt{animation:none;opacity:0}}
+.ordf{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ordf button{font-family:var(--mono,ui-monospace,monospace);font-size:12px;letter-spacing:.12em;padding:7px 14px;background:rgba(10,26,36,.6);color:#9fd8e8;border:1px solid rgba(111,211,234,.35);cursor:pointer}
+.ordf button.on{background:rgba(111,211,234,.18);color:#fff;border-color:#6fd3ea}
+.ordl{display:grid;gap:12px}
+.ord{border:1px solid rgba(111,211,234,.3);background:rgba(8,22,31,.62);padding:0}
+.ord summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px}
+.ord summary::-webkit-details-marker{display:none}
+.ord .oc{font-family:var(--head);font-weight:700;letter-spacing:.14em;color:#6fd3ea;font-size:15px}
+.ord .on2{color:#fff;font-weight:600}
+.ord .os{font-family:var(--mono,ui-monospace,monospace);font-size:11px;letter-spacing:.14em;padding:3px 9px;border:1px solid currentColor}
+.ord .os.enc{color:#f0c860}.ord .os.pla{color:#6fd3ea}.ord .os.ter{color:#7dffb0}
+.ord .ob{padding:2px 16px 16px;border-top:1px dashed rgba(111,211,234,.25)}
+.ord dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:12px 0;font-size:14px}
+.ord dt{color:#7fa9b8;font-family:var(--mono,ui-monospace,monospace);font-size:12px;letter-spacing:.1em}
+.ord dd{margin:0;color:#dff3f9}
+.ord.lock summary{opacity:.75;cursor:default}
+.ord.lock .on2{filter:blur(5px);user-select:none}
+.ord .lk{font-family:var(--mono,ui-monospace,monospace);font-size:11px;color:#ff8a8a;letter-spacing:.14em}
+@media(max-width:620px){.ord summary{grid-template-columns:1fr}}
 .rkhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start}
 @media(max-width:900px){.rkhead{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.ustage img,.ustage::after{animation:none}}
@@ -818,6 +837,16 @@ td.c{text-shadow:0 0 6px rgba(79,230,255,.5)}
   <p class="mono" id="statGate" style="font-size:13px;margin-top:-4px"></p>
   <div class="sbtn" id="sbtn" role="tablist" aria-label="Codes-statuts"></div>
   <div class="card" id="scard" aria-live="polite"></div>
+</div></section>
+
+<!-- ============ ORDRES DE MISSION ============ -->
+<section class="view band" id="v-ordres"><div class="wrap">
+  <div class="vhead"><h2>Ordres de mission — Cycle en cours</h2><span class="ref">ÉMIS PAR LE DISPATCH // DIFFUSION SELON HABILITATION</span></div>
+  <p>Opérations ouvertes, planifiées ou closes sur le secteur de Cité-49. Chaque ordre porte un niveau d'habilitation : un matricule ne voit le détail que des ordres de son niveau et en dessous. Les autres apparaissent <b>CLASSIFIÉS</b>.</p>
+  <p class="mono" id="ordGate" style="font-size:13px;margin:0 0 10px"></p>
+  <div class="kpis" id="ordKpi"></div>
+  <div class="ordf" id="ordF" role="tablist" aria-label="Filtrer les ordres"></div>
+  <div class="ordl" id="ordL"></div>
 </div></section>
 
 <!-- ============ RADIO ============ -->
@@ -1274,7 +1303,7 @@ boot().catch(()=>{});
 <script>
 {
 /* ================= DONNÉES ================= */
-const VIEWS=[['doctrine','Doctrine'],['carte','Carte de C49'],['integration','Intégration'],['hierarchie','Hiérarchie'],['subdivisions','Subdivisions'],['arsenal','Arsenal'],['specialisations','Spécialisations'],['protocoles','Protocoles'],['statuts','Codes-statuts'],['radio','Radio & codes'],['formation','Formation'],['decorations','Décorations'],['registre','Registre IFT'],['whitelist','Whitelist'],['ecarlate-18','Dossier ÉCARLATE-18']];
+const VIEWS=[['doctrine','Doctrine'],['carte','Carte de C49'],['integration','Intégration'],['hierarchie','Hiérarchie'],['subdivisions','Subdivisions'],['arsenal','Arsenal'],['specialisations','Spécialisations'],['protocoles','Protocoles'],['statuts','Codes-statuts'],['ordres','Ordres de mission'],['radio','Radio & codes'],['formation','Formation'],['decorations','Décorations'],['registre','Registre IFT'],['whitelist','Whitelist'],['ecarlate-18','Dossier ÉCARLATE-18']];
 
 const PRINCIPES=[['Instrument de force',"L'OTA est l'instrument, pas le visage : il n'a pas vocation à rassurer, expliquer ou négocier. Là où la Protection Civile maintient une façade de protection, les Forces Transhumaines incarnent la conséquence directe et sans filtre de la volonté de l'Union."],['Obéissance absolue',"Chaque unité exécute les ordres sans délai, sans discussion et sans réévaluation morale. L'intégration totale supprime la capacité à remettre en question un ordre émis par une autorité supérieure confirmée."],['Neutralisation totale',"L'OTA est engagé pour mettre fin, définitivement, à toute résistance organisée, à toute forme de vie biotique ou nécrotique hostile et à toute menace dépassant les capacités de la Protection Civile."],['Absence de statut civil',"Une unité n'a plus d'existence civile, de famille reconnue ni de statut social. Elle n'est identifiée que par son matricule. Ce n'est pas une sanction : c'est la condition normale du service."],['Projection sans limite',"L'OTA peut être déployé hors des agglomérations (Outland), à l'extérieur de la Planète 314 ou dans tout secteur jugé stratégique, sans limitation géographique liée à un district."]];
 
@@ -1525,6 +1554,34 @@ $('#specs').innerHTML=SPECS.map(s=>`<div class="card"><div class="mono" style="c
 $('#pbase').innerHTML=PBASE.map(([t,b])=>card(t,b)).join('');
 $('#armesRegl').innerHTML=ARMESR.map(([t,a])=>`<div class="card"><h4>${t}</h4><ul class="l">${li(a)}</ul></div>`).join('');
 $('#protos').innerHTML=PROTOS.map(p=>`<details class="proto"><summary>${p.n}<small>${p.ph.length} phase${p.ph.length>1?'s':''}</small></summary><div class="pbody"><dl class="kv"><dt>INITIATEUR</dt><dd>${p.i}</dd><dt>DÉCLENCHEMENT</dt><dd>${p.dc}</dd></dl><p>${p.x}</p>${p.ph.map(h=>`<div class="phase"><h4>${h.t}</h4><ul>${h.items.map(([k,v])=>`<li><b>${k} :</b> ${v}</li>`).join('')}</ul></div>`).join('')}${p.f?`<div class="fail">${p.f}</div>`:''}${p.note?`<div class="note">${p.note}</div>`:''}</div></details>`).join('');
+
+// Ordres de mission
+const ORD_LV={'TU-5':1,'TU-4':2,'TU-3':3,'TU-2':4,'ODL':4,'TU-1':5,'OE':5,'OK':6,'DC':7,'SE':7,'DISPATCH':7};
+const ORD_REQ=['','TU-5','TU-4','TU-3','TU-2','TU-1','OK','DC'];
+const ORDRES=[
+['OP-CORDON NOIR','Korabelnaïa — galeries sud','enc',2,'Balayage des galeries et recensement des foyers de résistance dans la zone contaminée.','FORGE, WRAITH, SHOCK','Cycle en cours — jour 3 sur 5',["Cartographier les galeries restantes et marquer les accès.","Neutraliser toute présence non enregistrée.","Rapport horaire au DISPATCH ; aucun engagement sans désignation."],'Aucun tir sans identification. Les Scanners balisent, les unités au sol verrouillent.'],
+['OP-VERROU','Zone de contrôle — postes périphériques','pla',1,'Renforcement des points de passage de la zone de contrôle avant la prochaine rotation.','Grunt, Trooper en binôme','Prise de poste au prochain cycle',["Relever les équipes en place sans rupture de couverture.","Vérifier les lecteurs d'identité et les barrières.","Consigner chaque refus d'accès au registre."],'Binômes obligatoires. Aucune unité TU-5 seule sur un poste.'],
+['OP-HERSE','Hauteurs d\'Inkerman','pla',3,'Nettoyage de la zone contaminée et sécurisation d\'un axe de progression pour l\'appui lourd.','SOLDIER, SPIKEWALL, Strider en appui','Planifiée — T-48 h',["Sécuriser l'axe nord-est jusqu'au point haut.","Poser les relais de désignation pour l'appui Strider.","Maintenir le couloir ouvert pendant l'extraction."],'Appui lourd sur demande du Divisional Commander uniquement.'],
+['OP-MARÉE','Baie de la Quarantaine — quais','ter',1,'Évacuation et fermeture des quais est ; bilan transmis au commandement.','Grunt, Trooper, SHOCK','Terminée — cycle précédent',["Évacuer les quais et les entrepôts.","Condamner les accès maritimes.","Transmettre le bilan au DISPATCH."],'Opération close. Aucun incident à signaler.'],
+['OP-SILENCE','Faubourgs Nord','enc',4,'Localisation et neutralisation d\'un relais de communication clandestin signalé en 10-70.','WRAITH, ORDINAL en coordination','Cycle en cours — phase de repérage',["Confirmer l'emplacement du relais par écoute passive.","Préparer une intervention discrète, sans alerte au quartier.","Récupérer le matériel intact pour analyse."],'Discrétion maximale. Toute exposition doit être signalée sans délai.'],
+['OP-FAUCON','Rempart — liaison Outland','pla',2,'Patrouille de liaison le long du Rempart avec reconnaissance des approches extérieures.','Trooper, Soldier, Scanner Mine en balisage','Départ au cycle suivant',["Parcourir l'itinéraire du Rempart et noter les anomalies.","Signaler tout mouvement dans la bande extérieure.","Rentrer avant la fin du cycle."],'Présence de Hunters possible en Outland. Ne pas s\'attarder.'],
+['OP-CENDRE','[DONNÉES RÉSERVÉES]','pla',6,'Ordre réservé au commandement. Contenu non diffusé.','Désignation directe','Selon ordre du Divisional Commander',["Contenu non diffusé."],'Aucune diffusion sans autorisation du Divisional Commander.']
+];
+const ORD_ST={enc:'EN COURS',pla:'PLANIFIÉE',ter:'TERMINÉE'};
+let ordFilter='tous';
+const ordLevel=()=>{const a=window.__otaAuth;return a?(ORD_LV[a.code]||1):0};
+const ordRender=()=>{const lv=ordLevel(),a=window.__otaAuth;
+$('#ordGate').textContent=a?`Identifié : ${a.id} — habilitation niveau ${lv} sur 7.`:'Aucune identification — accès aux ordres refusé.';
+const rows=ORDRES.filter(o=>ordFilter==='tous'||o[2]===ordFilter);
+const cnt=k=>ORDRES.filter(o=>o[2]===k).length;
+$('#ordKpi').innerHTML=`<div class="kpi"><b>${cnt('enc')}</b><span>EN COURS</span></div><div class="kpi"><b>${cnt('pla')}</b><span>PLANIFIÉES</span></div><div class="kpi"><b>${cnt('ter')}</b><span>TERMINÉES</span></div><div class="kpi"><b>${ORDRES.filter(o=>o[3]>lv).length}</b><span>CLASSIFIÉS POUR VOUS</span></div>`;
+$('#ordF').innerHTML=[['tous','TOUS'],['enc','EN COURS'],['pla','PLANIFIÉES'],['ter','TERMINÉES']].map(([k,n])=>`<button type="button" data-k="${k}" class="${ordFilter===k?'on':''}">${n}</button>`).join('');
+$('#ordL').innerHTML=rows.map(o=>{const ok=lv>=o[3];const op=ordOpen.has(o[0])&&ok?' open':'';
+return `<details class="ord${ok?'':' lock'}" data-c="${o[0]}"${op}><summary><span class="oc">${o[0]}</span><span class="on2">${ok?o[1]:'ZONE CLASSIFIÉE'}</span>${ok?`<span class="os ${o[2]}">${ORD_ST[o[2]]}</span>`:`<span class="lk">NIVEAU ${ORD_REQ[o[3]]} REQUIS</span>`}</summary>${ok?`<div class="ob"><dl><dt>OBJET</dt><dd>${o[4]}</dd><dt>UNITÉS</dt><dd>${o[5]}</dd><dt>CALENDRIER</dt><dd>${o[6]}</dd><dt>HABILITATION</dt><dd>${ORD_REQ[o[3]]} et supérieur</dd></dl><ul class="l">${li(o[7])}</ul><div class="note">${o[8]}</div></div>`:''}</details>`}).join('')};
+const ordOpen=new Set();
+$('#ordF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ordFilter=b.dataset.k;ordRender()});
+$('#ordL').addEventListener('click',e=>{const s=e.target.closest('summary');if(!s)return;const d=s.parentElement;if(d.classList.contains('lock')){e.preventDefault();try{sfx('denied')}catch(_){}return}setTimeout(()=>{d.open?ordOpen.add(d.dataset.c):ordOpen.delete(d.dataset.c)},0)});
+addEventListener('ota-auth',ordRender);ordRender();
 
 // Statuts
 $('#sbtn').innerHTML=STATUTS.map((s,i)=>`<button role="tab" data-i="${i}" style="--c:${s.c}">${s.k}</button>`).join('');
